@@ -1,170 +1,116 @@
-[Leads Finder](https://apify.com/code_crafter/leads-finder?fpr=data)
+[Leads Finder](https://apify.com/microworlds/leads-finder?fpr=data)
 
-# ✨Leads Finder — Effortless Data Extraction
+# 🚀 Leads Finder
 
-*A cost-effective alternative to ZoomInfo, Lusha & Apollo. Get verified B2B emails, LinkedIn profiles, and rich firmographics at scale.*
+> Scrape high quality leads for your marketing and sales needs. Scraper pulls up to 10k leads per run. Similar to Apollo
 
----
+## Granular Filters
 
-## 🚀 What this actor does
+![Search Filters](https://images.apifyusercontent.com/XDQIu7tgS6BGQaXyBGZSJRcbGpMo81HsS_i2zTJbQn4/w:1800/cb:1/aHR0cHM6Ly9hcGlmeS11cGxvYWRzLXByb2QuczMudXMtZWFzdC0xLmFtYXpvbmF3cy5jb20vemZ0bzJoRW1uWFB5SDhLSnktaXNzdWUtaFBEQmVhRHpBaUExYldPZ2ItdzBUbm50UkN0RS1sZWFkcy1nZW5lcmF0b3ItZmlsdGVycy5wbmc.webp)
 
-Leads Finder generates **targeted B2B contact lists** using advanced filters (job title, **Location/City**, industry, tech stack, revenue, funding, etc.) and returns **verified emails**, **mobile numbers** (paying plans only), LinkedIn URLs, and detailed **company data** — ready for CRM or outreach.
-**Free plan note:** Users on the free Apify plan can fetch up to **100 leads/run**.
+## ✨ Features
 
-**Support:** [codecrafter70@gmail.com](mailto:codecrafter70@gmail.com)
+- 🔎 Granular Search Filters: Apply filters to get leads that match your needs
+- 📊 **Rich Lead Data**: Get comprehensive information including:
 
----
+- Professional details (name, title, LinkedIn profile)
+- Contact information (work email, work phone number)
+- Company information
+- Social media profiles
+- 🔒 **Data Privacy**: Secure handling of sensitive information
 
-## 🧭 Quick start (UI)
+## 🎯 Use Cases
 
-1. Open the actor, set **📁 File name / Run label** (optional).
-2. Choose your filters (e.g., **👔 Job Title** = "Marketing Manager", **🌍 Location** = "United States", **🏭 Industry** = "SaaS").
-3. Set **#️⃣ Number of leads to fetch** (default 50,000; leave empty to fetch all that match).
-4. Click **Run**. When finished, download results from the **Dataset** tab or use the **Overview** table.
+- **Sales Prospecting**: Find qualified leads with verified contact information
+- **Market Research**: Gather insights about companies and their employees
+- **Lead Generation**: Build targeted contact lists for your business
+- **Competitor Analysis**: Monitor industry professionals and their movements
 
-> **Location vs City:** Use **Location** for a *region/country/state*. To target a single city, **leave Location empty** and use **City** only. (Same logic for the Exclude fields.)
+## 📊 Output Format
 
----
+The actor returns detailed lead information in JSON, Excel, CSV or HTML table formats, including:
 
-## 🧩 Input schema (fields you can use)
+- Personal information (name, title, location)
+- Contact details (email, phone)
+- Professional profiles (LinkedIn, Twitter, GitHub)
+- Company information
+- Department and function details
 
-> Fields accept arrays unless noted.
+### Sample Output
 
-### General
+```
+{
+  "first_name": "Satya",
+  "last_name": "Nadella",
+  "email": "<redacted>",
+  "linkedin_url": "http://www.linkedin.com/in/satyanadella",
+  "headline": "Chairman and CEO at Microsoft",
+  "title": "Chairman and CEO",
+  "image": "https://media.licdn.com/dms/image/v2/C5603AQHHUuOSlRVA1w/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1579726625398?e=2147483647&v=beta&t=Rr7WT9uBM0byOij0oT_KirejIMVE4HK4r8NGIp0zjdI",
+  "street_address": "",
+  "city": "Redmond",
+  "state": "Washington",
+  "country": "United States",
+  "postal_code": null,
+  "sanitized_address": "Redmond, WA, USA",
+  "time_zone": "America/Los_Angeles",
+  "seniority": "c_suite",
+  "domain_is_catchall": false,
+  "departments": ["c_suite"],
+  "organization_name": "Microsoft",
+  "organization_primary_domain": "microsoft.com",
+  "organization_website_url": "http://www.microsoft.com",
+  "organization_linkedin_url": "http://www.linkedin.com/company/microsoft",
+  "organization_twitter_url": "https://twitter.com/microsoft",
+  "organization_facebook_url": "https://facebook.com/Microsoft",
+  "organization_crunchbase_url": null,
+  "organization_primary_phone": "+1 800-642-7676",
+  "organization_formatted_phone": "+18006427676",
+  "organization_founded_year": 1975
+}
+```
 
-- **fetch_count** *(integer, default 100000)* — Max leads to fetch. Leave empty to fetch all matches.
-- **file_name** *(string)* — Custom run label / export name.
+## 🚀 Getting Started
 
-### People targeting
+1. **Run the Actor**: Execute the scraper with your configuration
+2. **Download Results**: Get your leads in JSON, Excel, CSV or HTML table formats
+3. **Integrate**: Use the data in your CRM or sales automation tools
 
-- **contact_job_title** / **contact_not_job_title** — Include/Exclude titles ("realtor", "software developer", "teacher", …).
-- **seniority_level** — Founder, Owner, C-Level, Director, VP, Head, Manager, Senior, Entry, Trainee.
-- **functional_level** — C-Level, Finance, Product, Engineering, Design, HR, IT, Legal, Marketing, Operations, Sales, Support.
+## 🔒 Privacy & Compliance
 
-### Location (Include)
+- Data is processed securely and confidentially
 
-- **contact_location** — Region/Country/State (e.g., *EMEA*, *United States*, *California, US*).
-- **contact_city** — One or more cities (use this **instead of** Location when you want city-level targeting only).
+## 📈 Performance
 
-### Location (Exclude)
+- **Reliability**: Built-in error handling and retry mechanisms
+- **Scalability**: Handle large datasets efficiently. Pull upto 50,000 leads per run.
 
-- **contact_not_location** — Region/Country/State to exclude.
-- **contact_not_city** — One or more cities to exclude.
+## 🕒 Timeout
 
-### Email quality
+- It can take up to 20 minutes to pull 1000 leads. Please configure your run limit accordingly.
 
-- **email_status** — `validated`, `not_validated`, `unknown` *(prefill: validated)*
+## 💰 Pricing
 
-### Company targeting
+Pricing is tiered based on your current Apify plan.
 
-- **company_domain** — Limit to specific domains (e.g., `google.com`, `https://apple.com`).
-- **size** — 0–1, 2–10, 11–20, 21–50, 51–100, 101–200, 201–500, 501–1000, 1001–2000, 2001–5000, 10000+
-- **company_industry** / **company_not_industry** — Include/Exclude industries.
-- **company_keywords** / **company_not_keywords** — Include/Exclude free-text keywords.
-- **min_revenue**, **max_revenue** — Revenue bands (100K → 10B).
-- **funding** — Seed, Angel, Series A…F, Venture, Debt, Convertible, PE, Other.
+- **Free plan**: $7/1000 leads
+- **Starter**: $2.5/1000 leads
+- **Scale**: $2.2/1000 leads
+- **Business**: $2/1000 leads
 
----
+### 💡 Notes
 
-## 📤 Output schema (what you get)
+- Minimum `100` leads per run. If you get less than 100 leads, you'll still be charged for at least 100 leads. Please ensure your search URL yields at least 100 leads.
+- Free users have a daily run limit of `2` and are limited by `100` leads per run, charged at `$7/1,000` results.
 
-Results are written to the run's **Dataset** and rendered in the **Overview** table with these columns:
+## ⚠️ Disclaimer
 
-**Person**
+The actor pulls emails at 'best-efforts'. Not all leads may include emails. Currently, it can pull upto ~80% of emails (can be more).
 
-- `first_name`, `last_name`, `full_name`, `job_title`, `headline`, `functional_level`, `seniority_level`
-- `email` *(verified when available)*
-- `mobile_number` *(available for paying Apify plan users only)*
-- `personal_email`
-- `linkedin` *(profile link)*
-- `city`, `state`, `country`
+## 🤝 Support
 
-**Company**
-
-- `company_name`, `company_domain`, `company_website` *(link)*, `company_linkedin` *(link)*, `company_linkedin_uid`
-- `company_size`, `industry`, `company_description`
-- `company_annual_revenue`, `company_annual_revenue_clean`
-- `company_total_funding`, `company_total_funding_clean`
-- `company_founded_year`, `company_phone`
-- `company_street_address`, `company_city`, `company_state`, `company_country`, `company_postal_code`, `company_full_address`
-- `company_market_cap` *(if public)*
-
-**Context**
-
-- `keywords`, `company_technologies`
-
----
-
-## 🔎 Examples
-
-### Example 1 — US SaaS marketing leaders
-
-- **contact_job_title:** `["Head of Marketing","VP Marketing","CMO"]`
-- **functional_level:** `["marketing"]`
-- **contact_location:** `["united states"]`
-- **company_industry:** `["computer software","internet","information technology & services","marketing & advertising","saas"]`
-- **email_status:** `["validated"]`
-- **fetch_count:** `5000`
-
-### Example 2 — UK CTOs
-
-- **contact_job_title:** `["CTO","Head of Engineering","VP Engineering"]`
-- **contact_location:** `["united kingdom"]`
-- **email_status:** `["validated","unknown"]`
-
-### Example 3 — Amsterdam city-only (no broader Location)
-
-- **contact_city:** `["amsterdam"]`
-- **contact_location:** *(leave empty)*
+Need help? Open an issue on the "Issues" tab.
 
 ---
 
-## ✅ Best practices
-
-- **Location vs City:** Choose **one**. Use *Location* for region/country/state **or** leave it empty and use *City* for city-only targeting. Same rule for Exclude.
-- **Start broad, then narrow.** Begin with Location + title, then add industry/revenue/funding.
-- **Use include & exclude.** Quickly remove irrelevant sectors with `company_not_industry` / `company_not_keywords`.
-- **Prefer validated emails.** Keep `email_status = ["validated"]` for outreach-ready lists; add `unknown` to increase volume.
-- **Deduplicate downstream.** If you merge runs, dedupe by `email` → `linkedin` → (`full_name`,`company_domain`).
-- **Stay compliant.** Use for B2B prospecting; follow GDPR/CCPA/PECR and local rules.
-
----
-
-## 🧪 Output view (in the Apify UI)
-
-The **Overview** tab shows a sortable table with links for `company_website`, `linkedin`, and `company_linkedin`. Export any time to CSV/JSON/XLSX from the Dataset.
-
----
-
-## 🧰 API usage
-
-Run via API with the same input JSON as the UI.
-
-1. POST a run with your input JSON.
-2. Poll for completion.
-3. Fetch dataset items (JSON/CSV).
-
-*(See Apify docs for `runs`, `datasets` endpoints.)*
-
----
-
-## 💵 Pricing & limits
-
-- **From $1.5 / 1,000 leads** (cheaper than typical ZoomInfo/Lusha/Apollo seat pricing).
-- On the **free Apify plan**, the platform caps at **100 leads/run**.
-- **Mobile numbers** are only enriched and included for users on **paying Apify plans**.
-
----
-
-## 🧯 Troubleshooting
-
-- **Few or zero results?** Loosen filters (remove `company_not_*`, broaden Location, allow `unknown` email status). Try title synonyms ("Demand Gen" vs "Growth Marketing").
-- **Too many results?** Add industry, revenue, funding, or switch from region to country/state/city.
-- **Geography mismatches?** Don't mix broad regions with countries/states/cities; use *either* Location *or* City for the same target.
-
----
-
-## ✨ Changelog (high level)
-
-- v1.1 — **Simplified location filters**: replaced Region/Country/State trio with **Location (Region/Country/State)** + **City**; mirrored for Exclude.
-- v1.0 — Initial release with People/Company/Tech/Revenue/Funding filters, validated email preference, and LinkedIn enrichment.
+*Built with ❤️ for sales and marketing professionals*
